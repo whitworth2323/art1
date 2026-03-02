@@ -1,0 +1,2508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtSync AI — Turn Your Walls Into Revenue</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #f59e0b;
+            --accent: #ec4899;
+            --dark: #0f0f1a;
+            --darker: #08080f;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gradient-1: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            --gradient-2: linear-gradient(135deg, #f59e0b 0%, #ef4444 50%, #ec4899 100%);
+            --gradient-3: linear-gradient(135deg, #06b6d4 0%, #6366f1 100%);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(236, 72, 153, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(245, 158, 11, 0.1) 0%, transparent 40%);
+            animation: bgFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes bgFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(1deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: particleFloat 15s infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 1rem 5%;
+            background: rgba(15, 15, 26, 0.95);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            -webkit-text-fill-color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-cta:hover::before {
+            left: 100%;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 5% 5rem;
+            position: relative;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+            opacity: 0.3;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 1rem 2rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid var(--glass-border);
+            border-radius: 50px;
+            color: var(--light);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: var(--glass);
+            transform: translateY(-3px);
+        }
+
+        /* Hero Visual */
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .artwork-showcase {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        .floating-frame {
+            position: absolute;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: all 0.5s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-frame:hover {
+            transform: scale(1.05) !important;
+            z-index: 10 !important;
+        }
+
+        .floating-frame:nth-child(1) {
+            width: 280px;
+            height: 350px;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation-delay: 0s;
+        }
+
+        .floating-frame:nth-child(2) {
+            width: 220px;
+            height: 280px;
+            top: 100px;
+            left: 0;
+            z-index: 2;
+            animation-delay: -2s;
+        }
+
+        .floating-frame:nth-child(3) {
+            width: 200px;
+            height: 250px;
+            top: 150px;
+            right: 0;
+            z-index: 1;
+            animation-delay: -4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        .floating-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .frame-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .qr-code {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 8px;
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-code svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .scan-text {
+            font-size: 0.75rem;
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Stats */
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 6rem 5%;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-title span {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .steps-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+
+        .step-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .step-number::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: var(--gradient-1);
+            border-radius: 19px;
+            z-index: -1;
+            opacity: 0.5;
+            animation: stepGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes stepGlow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
+        }
+
+        .step-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-card p {
+            color: var(--gray);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent 0%, rgba(99, 102, 241, 0.05) 50%, transparent 100%);
+        }
+
+        .demo-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .demo-visual {
+            position: relative;
+        }
+
+        .phone-mockup {
+            width: 300px;
+            height: 600px;
+            background: var(--dark);
+            border-radius: 40px;
+            padding: 10px;
+            box-shadow: 
+                0 50px 100px -20px rgba(0, 0, 0, 0.5),
+                0 30px 60px -30px rgba(99, 102, 241, 0.3);
+            margin: 0 auto;
+            position: relative;
+            animation: phoneFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes phoneFloat {
+            0%, 100% { transform: translateY(0) rotateY(-5deg); }
+            50% { transform: translateY(-15px) rotateY(-5deg); }
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+            border-radius: 32px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .phone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 30px;
+            background: var(--dark);
+            border-radius: 0 0 20px 20px;
+            z-index: 10;
+        }
+
+        .app-content {
+            padding: 3rem 1.5rem 1.5rem;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-header h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .app-header p {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .artwork-card {
+            background: var(--glass);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .artwork-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .artwork-info {
+            padding: 1rem;
+        }
+
+        .artwork-info h5 {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .artwork-info p {
+            font-size: 0.75rem;
+            color: var(--gray);
+        }
+
+        .price-tag {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.75rem;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .buy-btn {
+            padding: 0.5rem 1rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .demo-content h2 {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-content h2 span {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .demo-content p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: var(--glass);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+        }
+
+        .feature-list li:hover {
+            border-color: var(--primary);
+            transform: translateX(10px);
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .feature-text h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-text p {
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 6rem 5%;
+        }
+
+        .gallery-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 3/4;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:nth-child(2),
+        .gallery-item:nth-child(3) {
+            aspect-ratio: 1;
+        }
+
+        .gallery-item:nth-child(5) {
+            grid-column: span 2;
+            aspect-ratio: 16/9;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 40%, rgba(0,0,0,0.9));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-tag {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--secondary);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            width: fit-content;
+        }
+
+        .gallery-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .gallery-location {
+            font-size: 0.875rem;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Benefits Section */
+        .benefits-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent 0%, rgba(245, 158, 11, 0.05) 50%, transparent 100%);
+        }
+
+        .benefits-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .benefit-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            display: flex;
+            gap: 1.5rem;
+            transition: all 0.5s ease;
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.15);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .benefit-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .benefit-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Revenue Calculator */
+        .calculator-section {
+            padding: 6rem 5%;
+        }
+
+        .calculator-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculator-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: var(--gradient-1);
+            opacity: 0.05;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .calculator-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .calculator-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .calculator-header p {
+            color: var(--gray);
+        }
+
+        .slider-container {
+            margin-bottom: 2rem;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .slider-label span {
+            font-weight: 600;
+        }
+
+        .slider-label .value {
+            color: var(--secondary);
+            font-size: 1.25rem;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: var(--glass);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+            transition: transform 0.2s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .revenue-display {
+            background: var(--dark);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .revenue-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .revenue-amount {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .revenue-period {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent 0%, rgba(99, 102, 241, 0.03) 50%, transparent 100%);
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonials-slider {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 1rem 0;
+        }
+
+        .testimonials-slider::-webkit-scrollbar {
+            display: none;
+        }
+
+        .testimonial-card {
+            min-width: 380px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .testimonial-quote {
+            font-size: 3rem;
+            color: var(--primary);
+            line-height: 1;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .author-info p {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 5%;
+            position: relative;
+        }
+
+        .cta-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--gradient-1);
+            border-radius: 40px;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: ctaGlow 10s ease-in-out infinite;
+        }
+
+        @keyframes ctaGlow {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(10%, 10%); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-container h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+        }
+
+        .cta-container p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn-primary {
+            padding: 1.25rem 2.5rem;
+            background: white;
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .cta-btn-secondary {
+            padding: 1.25rem 2.5rem;
+            background: transparent;
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: white;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5% 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            max-width: 300px;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            color: var(--gray);
+            font-size: 0.875rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--light);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: modalFade 0.3s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--dark);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: modalSlide 0.3s ease;
+        }
+
+        @keyframes modalSlide {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 32px;
+            height: 32px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--gray);
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .modal h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--light);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Scroll to top */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-1);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                order: -1;
+            }
+
+            .artwork-showcase {
+                height: 400px;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-container {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-visual {
+                order: -1;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-item:nth-child(5) {
+                grid-column: span 2;
+            }
+
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 6rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .floating-frame:nth-child(1) {
+                width: 200px;
+                height: 250px;
+            }
+
+            .floating-frame:nth-child(2),
+            .floating-frame:nth-child(3) {
+                width: 150px;
+                height: 190px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:nth-child(5) {
+                grid-column: span 1;
+                aspect-ratio: 3/4;
+            }
+
+            .cta-container {
+                padding: 2rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--darker);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-content {
+            text-align: center;
+        }
+
+        .loader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--glass);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            font-size: 1.25rem;
+            font-weight: 600;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <div class="loader-text">ArtSync AI</div>
+        </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">
+            <div class="logo-icon">🎨</div>
+            ArtSync AI
+        </div>
+        <ul class="nav-links">
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#calculator">Revenue Calculator</a></li>
+        </ul>
+        <button class="nav-cta" onclick="openModal()">Get Started</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span>✨</span> AI-Powered Art for Your Business
+                </div>
+                <h1>Turn Your Walls Into <span>Revenue Streams</span></h1>
+                <p>Custom AI-generated artwork that enhances your space, delights customers, and generates passive income through seamless QR code sales.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openModal()">
+                        Start Free Trial
+                        <span>→</span>
+                    </button>
+                    <button class="btn-secondary" onclick="document.getElementById('demo').scrollIntoView({behavior: 'smooth'})">
+                        See How It Works
+                        <span>▶</span>
+                    </button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-count="500">0</div>
+                        <div class="stat-label">Partner Locations</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">K+ Artworks Sold</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="25">0</div>
+                        <div class="stat-label">K+ Happy Customers</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="artwork-showcase">
+                    <div class="floating-frame">
+                        <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=500&fit=crop" alt="Pancake Art">
+                        <div class="frame-overlay">
+                            <span class="scan-text">Scan to purchase</span>
+                            <div class="qr-code">
+                                <svg viewBox="0 0 100 100">
+                                    <rect x="10" y="10" width="25" height="25" fill="#000"/>
+                                    <rect x="65" y="10" width="25" height="25" fill="#000"/>
+                                    <rect x="10" y="65" width="25" height="25" fill="#000"/>
+                                    <rect x="15" y="15" width="15" height="15" fill="#fff"/>
+                                    <rect x="70" y="15" width="15" height="15" fill="#fff"/>
+                                    <rect x="15" y="70" width="15" height="15" fill="#fff"/>
+                                    <rect x="18" y="18" width="9" height="9" fill="#000"/>
+                                    <rect x="73" y="18" width="9" height="9" fill="#000"/>
+                                    <rect x="18" y="73" width="9" height="9" fill="#000"/>
+                                    <rect x="40" y="10" width="5" height="5" fill="#000"/>
+                                    <rect x="50" y="10" width="5" height="5" fill="#000"/>
+                                    <rect x="40" y="20" width="5" height="5" fill="#000"/>
+                                    <rect x="45" y="25" width="5" height="5" fill="#000"/>
+                                    <rect x="55" y="20" width="5" height="5" fill="#000"/>
+                                    <rect x="40" y="40" width="20" height="20" fill="#000"/>
+                                    <rect x="45" y="45" width="10" height="10" fill="#fff"/>
+                                    <rect x="48" y="48" width="4" height="4" fill="#000"/>
+                                    <rect x="65" y="40" width="5" height="5" fill="#000"/>
+                                    <rect x="75" y="45" width="5" height="5" fill="#000"/>
+                                    <rect x="65" y="55" width="10" height="5" fill="#000"/>
+                                    <rect x="80" y="55" width="5" height="5" fill="#000"/>
+                                    <rect x="85" y="65" width="5" height="5" fill="#000"/>
+                                    <rect x="70" y="70" width="5" height="5" fill="#000"/>
+                                    <rect x="80" y="75" width="10" height="5" fill="#000"/>
+                                    <rect x="70" y="80" width="5" height="5" fill="#000"/>
+                                    <rect x="80" y="85" width="5" height="5" fill="#000"/>
+                                    <rect x="90" y="80" width="5" height="5" fill="#000"/>
+                                    <rect x="40" y="65" width="5" height="5" fill="#000"/>
+                                    <rect x="50" y="70" width="5" height="5" fill="#000"/>
+                                    <rect x="45" y="80" width="5" height="5" fill="#000"/>
+                                    <rect x="55" y="85" width="5" height="5" fill="#000"/>
+                                    <rect x="10" y="40" width="5" height="5" fill="#000"/>
+                                    <rect x="20" y="45" width="5" height="5" fill="#000"/>
+                                    <rect x="10" y="55" width="10" height="5" fill="#000"/>
+                                    <rect x="25" y="55" width="5" height="5" fill="#000"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-frame">
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&h=500&fit=crop" alt="Cafe Art">
+                        <div class="frame-overlay">
+                            <span class="scan-text">Scan to purchase</span>
+                            <div class="qr-code">
+                                <svg viewBox="0 0 100 100">
+                                    <rect x="10" y="10" width="25" height="25" fill="#000"/>
+                                    <rect x="65" y="10" width="25" height="25" fill="#000"/>
+                                    <rect x="10" y="65" width="25" height="25" fill="#000"/>
+                                    <rect x="15" y="15" width="15" height="15" fill="#fff"/>
+                                    <rect x="70" y="15" width="15" height="15" fill="#fff"/>
+                                    <rect x="15" y="70" width="15" height="15" fill="#fff"/>
+                                    <rect x="18" y="18" width="9" height="9" fill="#000"/>
+                                    <rect x="73" y="18" width="9" height="9" fill="#000"/>
+                                    <rect x="18" y="73" width="9" height="9" fill="#000"/>
+                                    <rect x="40" y="10" width="20" height="5" fill="#000"/>
+                                    <rect x="40" y="20" width="5" height="10" fill="#000"/>
+                                    <rect x="50" y="25" width="10" height="5" fill="#000"/>
+                                    <rect x="40" y="40" width="20" height="20" fill="#000"/>
+                                    <rect x="45" y="45" width="10" height="10" fill="#fff"/>
+                                    <rect x="48" y="48" width="4" height="4" fill="#000"/>
+                                    <rect x="65" y="40" width="30" height="5" fill="#000"/>
+                                    <rect x="65" y="50" width="5" height="15" fill="#000"/>
+                                    <rect x="75" y="55" width="20" height="5" fill="#000"/>
+                                    <rect x="85" y="65" width="5" height="15" fill="#000"/>
+                                    <rect x="70" y="75" width="10" height="5" fill="#000"/>
+                                    <rect x="40" y="65" width="5" height="30" fill="#000"/>
+                                    <rect x="50" y="70" width="10" height="5" fill="#000"/>
+                                    <rect x="55" y="80" width="5" height="10" fill="#000"/>
+                                    <rect x="10" y="40" width="5" height="20" fill="#000"/>
+                                    <rect x="20" y="45" width="10" height="5" fill="#000"/>
+                                    <rect x="10" y="55" width="15" height="5" fill="#000"/>
+                                    <rect x="25" y="45" width="5" height="15" fill="#000"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-frame">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=500&fit=crop" alt="Restaurant Art">
+                        <div class="frame-overlay">
+                            <span class="scan-text">Scan to purchase</span>
+                            <div class="qr-code">
+                                <svg viewBox="0 0 100 100">
+                                    <rect x="10" y="10" width="25" height="25" fill="#000"/>
+                                    <rect x="65" y="10" width="25" height="25" fill="#000"/>
+                                    <rect x="10" y="65" width="25" height="25" fill="#000"/>
+                                    <rect x="15" y="15" width="15" height="15" fill="#fff"/>
+                                    <rect x="70" y="15" width="15" height="15" fill="#fff"/>
+                                    <rect x="15" y="70" width="15" height="15" fill="#fff"/>
+                                    <rect x="18" y="18" width="9" height="9" fill="#000"/>
+                                    <rect x="73" y="18" width="9" height="9" fill="#000"/>
+                                    <rect x="18" y="73" width="9" height="9" fill="#000"/>
+                                    <rect x="40" y="10" width="5" height="20" fill="#000"/>
+                                    <rect x="50" y="15" width="10" height="5" fill="#000"/>
+                                    <rect x="45" y="25" width="10" height="5" fill="#000"/>
+                                    <rect x="40" y="40" width="20" height="20" fill="#000"/>
+                                    <rect x="45" y="45" width="10" height="10" fill="#fff"/>
+                                    <rect x="48" y="48" width="4" height="4" fill="#000"/>
+                                    <rect x="65" y="40" width="5" height="5" fill="#000"/>
+                                    <rect x="75" y="40" width="10" height="5" fill="#000"/>
+                                    <rect x="85" y="50" width="5" height="10" fill="#000"/>
+                                    <rect x="70" y="55" width="10" height="5" fill="#000"/>
+                                    <rect x="65" y="65" width="5" height="10" fill="#000"/>
+                                    <rect x="75" y="70" width="15" height="5" fill="#000"/>
+                                    <rect x="85" y="80" width="5" height="5" fill="#000"/>
+                                    <rect x="40" y="65" width="20" height="5" fill="#000"/>
+                                    <rect x="45" y="75" width="5" height="10" fill="#000"/>
+                                    <rect x="55" y="80" width="5" height="5" fill="#000"/>
+                                    <rect x="10" y="40" width="15" height="5" fill="#000"/>
+                                    <rect x="25" y="45" width="5" height="10" fill="#000"/>
+                                    <rect x="15" y="55" width="10" height="5" fill="#000"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="section-header">
+            <span class="section-tag">Simple Process</span>
+            <h2 class="section-title">How <span>ArtSync</span> Works</h2>
+            <p class="section-subtitle">Three easy steps to transform your business space into a revenue-generating art gallery</p>
+        </div>
+        <div class="steps-container">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">🎨</div>
+                <h3>Custom Artwork Creation</h3>
+                <p>We create stunning, AI-generated artwork tailored specifically to your brand, atmosphere, and target audience. Every piece is unique and designed to complement your space perfectly.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">🖼️</div>
+                <h3>Professional Installation</h3>
+                <p>High-quality prints are professionally framed and installed in your establishment. Each piece includes a discreet QR code that customers can scan to purchase their own copy.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">💰</div>
+                <h3>Passive Revenue Generation</h3>
+                <p>Earn commission on every sale made through your QR codes. We handle production, fulfillment, and shipping while you enjoy a new revenue stream with zero effort.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="demo-section" id="demo">
+        <div class="demo-container">
+            <div class="demo-visual">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="phone-notch"></div>
+                        <div class="app-content">
+                            <div class="app-header">
+                                <h4>SunnySide Cafe</h4>
+                                <p>Exclusive Art Collection</p>
+                            </div>
+                            <div class="artwork-card">
+                                <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=300&h=200&fit=crop" alt="Pancake Art">
+                                <div class="artwork-info">
+                                    <h5>Morning Stack Dreams</h5>
+                                    <p>Limited Edition • 1 of 100</p>
+                                    <div class="price-tag">
+                                        <span class="price">$149</span>
+                                        <button class="buy-btn">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="artwork-card">
+                                <img src="https://images.unsplash.com/photo-1493770348161-369560ae357d?w=300&h=200&fit=crop" alt="Breakfast Art">
+                                <div class="artwork-info">
+                                    <h5>Sunrise Serenity</h5>
+                                    <p>Open Edition</p>
+                                    <div class="price-tag">
+                                        <span class="price">$89</span>
+                                        <button class="buy-btn">Add to Cart</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-content">
+                <h2>The Customer Experience is <span>Seamless</span></h2>
+                <p>When customers scan the QR code on your artwork, they're instantly transported to a branded purchasing experience featuring your exclusive collection.</p>
+                <ul class="feature-list">
+                    <li>
+                        <div class="feature-icon">📱</div>
+                        <div class="feature-text">
+                            <h4>One-Scan Shopping</h4>
+                            <p>Customers scan and purchase in under 60 seconds</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">🎨</div>
+                        <div class="feature-text">
+                            <h4>Customizable Options</h4>
+                            <p>Multiple sizes, framing, and print materials available</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">🚚</div>
+                        <div class="feature-text">
+                            <h4>Direct Shipping</h4>
+                            <p>Prints delivered directly to customers' doors</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="feature-icon">💎</div>
+                        <div class="feature-text">
+                            <h4>Museum Quality</h4>
+                            <p>Archival inks and premium materials ensure longevity</p>
+                        </div>
+                    </li>
+                </ul>
+                <button class="btn-primary" onclick="openModal()">Get Your Custom Artwork</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="section-header">
+            <span class="section-tag">Portfolio</span>
+            <h2 class="section-title">Featured <span>Installations</span></h2>
+            <p class="section-subtitle">See how businesses like yours are transforming their spaces</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=500&fit=crop" alt="Bakery Installation">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Bakery</span>
+                    <h3 class="gallery-title">Golden Crust Bakery</h3>
+                    <p class="gallery-location">📍 Portland, OR</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=400&h=400&fit=crop" alt="Bar Installation">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Cocktail Bar</span>
+                    <h3 class="gallery-title">The Midnight Owl</h3>
+                    <p class="gallery-location">📍 Austin, TX</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=400&h=400&fit=crop" alt="Coffee Shop">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Coffee Shop</span>
+                    <h3 class="gallery-title">Roasted Bean Co.</h3>
+                    <p class="gallery-location">📍 Seattle, WA</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=400&h=500&fit=crop" alt="Restaurant">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Fine Dining</span>
+                    <h3 class="gallery-title">Savoir-Faire</h3>
+                    <p class="gallery-location">📍 Chicago, IL</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=800&h=450&fit=crop" alt="Hotel Lobby">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Boutique Hotel</span>
+                    <h3 class="gallery-title">The Azure Hotel</h3>
+                    <p class="gallery-location">📍 Miami, FL</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=400&h=500&fit=crop" alt="Wine Bar">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Wine Bar</span>
+                    <h3 class="gallery-title">Vino & Veritas</h3>
+                    <p class="gallery-location">📍 Napa Valley, CA</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=400&h=500&fit=crop" alt="Bistro">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">French Bistro</span>
+                    <h3 class="gallery-title">Petit Paris</h3>
+                    <p class="gallery-location">📍 Boston, MA</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=400&h=500&fit=crop" alt="Rooftop Bar">
+                <div class="gallery-overlay">
+                    <span class="gallery-tag">Rooftop Bar</span>
+                    <h3 class="gallery-title">Skyline Lounge</h3>
+                    <p class="gallery-location">📍 New York, NY</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section" id="benefits">
+        <div class="section-header">
+            <span class="section-tag">Why Choose Us</span>
+            <h2 class="section-title">Benefits for <span>Your Business</span></h2>
+            <p class="section-subtitle">More than just beautiful art — a complete revenue and marketing solution</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">💵</div>
+                <div class="benefit-content">
+                    <h3>Passive Income Stream</h3>
+                    <p>Earn 15-25% commission on every artwork sale without any operational overhead. Payments are deposited monthly directly to your account.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">✨</div>
+                <div class="benefit-content">
+                    <h3>Enhanced Ambiance</h3>
+                    <p>Custom artwork that perfectly matches your brand aesthetic creates an Instagram-worthy environment that attracts more customers.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🏠</div>
+                <div class="benefit-content">
+                    <h3>Brand in Their Home</h3>
+                    <p>When customers purchase your artwork, your brand becomes part of their daily life — a constant reminder to return.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🎯</div>
+                <div class="benefit-content">
+                    <h3>Zero Upfront Cost</h3>
+                    <p>We provide and install everything at no charge. You only earn — there are no fees, subscriptions, or hidden costs.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">📊</div>
+                <div class="benefit-content">
+                    <h3>Analytics Dashboard</h3>
+                    <p>Track scans, sales, and customer engagement in real-time through your partner dashboard.</p>
+                </div>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🔄</div>
+                <div class="benefit-content">
+                    <h3>Seasonal Updates</h3>
+                    <p>Keep your space fresh with quarterly artwork rotations at no additional cost.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section" id="calculator">
+        <div class="calculator-container">
+            <div class="calculator-content">
+                <div class="calculator-header">
+                    <span class="section-tag">Revenue Estimator</span>
+                    <h2>Calculate Your <span>Earning Potential</span></h2>
+                    <p>See how much passive income your business could generate</p>
+                </div>
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Daily Customers</span>
+                        <span class="value" id="customerValue">100</span>
+                    </div>
+                    <input type="range" min="20" max="1000" value="100" class="slider" id="customerSlider">
+                </div>
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Conversion Rate</span>
+                        <span class="value" id="conversionValue">5%</span>
+                    </div>
+                    <input type="range" min="1" max="20" value="5" class="slider" id="conversionSlider">
+                </div>
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>Average Order Value</span>
+                        <span class="value" id="aovValue">$120</span>
+                    </div>
+                    <input type="range" min="50" max="300" value="120" class="slider" id="aovSlider">
+                </div>
+                <div class="revenue-display">
+                    <div class="revenue-label">Estimated Monthly Revenue</div>
+                    <div class="revenue-amount" id="revenueAmount">$1,800</div>
+                    <div class="revenue-period">Based on 15% commission rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="section-header">
+            <span class="section-tag">Testimonials</span>
+            <h2 class="section-title">Loved by <span>Business Owners</span></h2>
+        </div>
+        <div class="testimonials-container">
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">ArtSync transformed our cafe's atmosphere completely. The custom pancake artwork is a conversation starter, and we've made over $2,000 in passive income in just three months!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MK</div>
+                        <div class="author-info">
+                            <h4>Maria Kensington</h4>
+                            <p>Owner, Fluffy Stacks Cafe</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">Our customers love the local-themed art, and we love the monthly deposits. It's the easiest revenue stream we've ever added to our business.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JR</div>
+                        <div class="author-info">
+                            <h4>James Rodriguez</h4>
+                            <p>GM, The Copper Still Bar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">The quality of the AI-generated art is stunning. Guests constantly ask about the pieces, and many have purchased prints for their homes. A brilliant concept executed perfectly.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SC</div>
+                        <div class="author-info">
+                            <h4>Sarah Chen</h4>
+                            <p>Director, Azure Boutique Hotel</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-quote">"</div>
+                    <p class="testimonial-text">I was skeptical at first, but the results speak for themselves. Beautiful art, happy customers, and a new income source. Win-win-win!</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DT</div>
+                        <div class="author-info">
+                            <h4>David Torres</h4>
+                            <p>Owner, Tres Amigos Restaurant</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <div class="cta-content">
+                <h2>Ready to Transform Your Space?</h2>
+                <p>Join hundreds of businesses already earning passive income with ArtSync. Get your free custom artwork consultation today.</p>
+                <div class="cta-buttons">
+                    <button class="cta-btn-primary" onclick="openModal()">Schedule Free Consultation</button>
+                    <button class="cta-btn-secondary" onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})">View More Examples</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">
+                    <div class="logo-icon">🎨</div>
+                    ArtSync AI
+                </div>
+                <p>Transforming business spaces into revenue-generating art galleries through AI-powered custom artwork and seamless QR code technology.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#calculator">Revenue Calculator</a></li>
+                    <li><a href="#" onclick="openModal(); return false;">Get Started</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Partner Portal</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 ArtSync AI. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="LinkedIn">💼</a>
+                <a href="#" aria-label="Facebook">👍</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h3>Get Your Free Artwork Consultation</h3>
+            <p>Fill out the form below and our team will create a custom proposal for your business.</p>
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="businessName">Business Name</label>
+                    <input type="text" id="businessName" required placeholder="e.g., SunnySide Cafe">
+                </div>
+                <div class="form-group">
+                    <label for="businessType">Business Type</label>
+                    <select id="businessType" required>
+                        <option value="">Select type...</option>
+                        <option value="restaurant">Restaurant</option>
+                        <option value="cafe">Cafe / Coffee Shop</option>
+                        <option value="bar">Bar / Pub</option>
+                        <option value="hotel">Hotel</option>
+                        <option value="retail">Retail Store</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="contactName">Your Name</label>
+                    <input type="text" id="contactName" required placeholder="John Smith">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="john@yourbusiness.com">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="(555) 123-4567">
+                </div>
+                <div class="form-group">
+                    <label for="message">Tell us about your space</label>
+                    <textarea id="message" placeholder="What kind of atmosphere are you looking to create? Any specific themes or colors?"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Request Free Consultation</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</button>
+
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                animateStats();
+            }, 1500);
+        });
+
+        // Create Particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Navigation Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('visible');
+            } else {
+                scrollTopBtn.classList.remove('visible');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Stats Counter Animation
+        function animateStats() {
+            const stats = document.querySelectorAll('.stat-number');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = entry.target;
+                        const count = parseInt(target.getAttribute('data-count'));
+                        animateCounter(target, count);
+                        observer.unobserve(target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            stats.forEach(stat => observer.observe(stat));
+        }
+
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const suffix = element.textContent.includes('K') ? 'K+' : '+';
+            
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current) + suffix;
+            }, 30);
+        }
+
+        // Revenue Calculator
+        const customerSlider = document.getElementById('customerSlider');
+        const conversionSlider = document.getElementById('conversionSlider');
+        const aovSlider = document.getElementById('aovSlider');
+        const customerValue = document.getElementById('customerValue');
+        const conversionValue = document.getElementById('conversionValue');
+        const aovValue = document.getElementById('aovValue');
+        const revenueAmount = document.getElementById('revenueAmount');
+
+        function calculateRevenue() {
+            const customers = parseInt(customerSlider.value);
+            const conversion = parseInt(conversionSlider.value);
+            const aov = parseInt(aovSlider.value);
+            
+            customerValue.textContent = customers;
+            conversionValue.textContent = conversion + '%';
+            aovValue.textContent = '$' + aov;
+            
+            const monthlyRevenue = Math.round(customers * 30 * (conversion / 100) * aov * 0.15);
+            revenueAmount.textContent = '$' + monthlyRevenue.toLocaleString();
+        }
+
+        customerSlider.addEventListener('input', calculateRevenue);
+        conversionSlider.addEventListener('input', calculateRevenue);
+        aovSlider.addEventListener('input', calculateRevenue);
+
+        // Modal Functions
+        function openModal() {
+            document.getElementById('contactModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('contactModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on outside click
+        document.getElementById('contactModal').addEventListener('click', (e) => {
+            if (e.target === e.currentTarget) {
+                closeModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Form Submit Handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            // Show success message
+            const form = e.target;
+            form.innerHTML = `
+                <div style="text-align: center; padding: 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">🎉</div>
+                    <h3 style="margin-bottom: 1rem;">Thank You!</h3>
+                    <p style="color: var(--gray);">Your consultation request has been received. Our team will contact you within 24 hours to discuss your custom artwork.</p>
+                </div>
+            `;
+            
+            // Close modal after 3 seconds
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const fadeElements = document.querySelectorAll('.step-card, .benefit-card, .gallery-item');
+        
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        fadeElements.forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            fadeObserver.observe(el);
+        });
+
+        // Gallery item click handler
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                openModal();
+            });
+        });
+
+        // Parallax effect for hero visual
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const heroVisual = document.querySelector('.hero-visual');
+            if (heroVisual && scrolled < window.innerHeight) {
+                heroVisual.style.transform = `translateY(${scrolled * 0.2}px)`;
+            }
+        });
+
+        // Add glow effect on mouse move for calculator
+        const calculatorContainer = document.querySelector('.calculator-container');
+        if (calculatorContainer) {
+            calculatorContainer.addEventListener('mousemove', (e) => {
+                const rect = calculatorContainer.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                calculatorContainer.style.background = `
+                    radial-gradient(circle at ${x}px ${y}px, 
+                    rgba(99, 102, 241, 0.1) 0%, 
+                    rgba(15, 15, 26, 0.05) 50%, 
+                    transparent 70%)
+                `;
+            });
+            
+            calculatorContainer.addEventListener('mouseleave', () => {
+                calculatorContainer.style.background = 'var(--glass)';
+            });
+        }
+
+        // Initialize
+        calculateRevenue();
+    </script>
+</body>
+</html>
